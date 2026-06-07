@@ -1,0 +1,7 @@
+# Claude config / local data
+.claude/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
