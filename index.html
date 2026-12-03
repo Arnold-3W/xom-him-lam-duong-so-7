@@ -55,6 +55,10 @@
     display:grid;place-items:center;color:#fff;font-family:'Playfair Display',serif;
     font-size:1.3rem;box-shadow:var(--shadow-sm);
   }
+  .brand-logo{background:#fff;border-radius:14px;padding:5px 14px;box-shadow:0 6px 20px rgba(13,60,42,.15);transition:.3s}
+  .brand-logo img{display:block;height:48px;width:auto}
+  .brand-logo:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(13,60,42,.22)}
+  @media (max-width:640px){.brand-logo{padding:4px 10px;border-radius:12px}.brand-logo img{height:38px}}
   .brand small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:.05em}
   header.nav:not(.scrolled) .brand,header.nav:not(.scrolled) .nav-links a{color:#fff}
   header.nav:not(.scrolled) .brand small{color:rgba(255,255,255,.8)}
@@ -362,9 +366,8 @@
 <!-- NAV -->
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a href="#home" class="brand">
-      <span class="logo">7+</span>
-      <span>Xóm Him Lam - Đường số 7+<small>Gắn kết yêu thương</small></span>
+    <a href="#home" class="brand brand-logo" aria-label="Xóm Him Lam - Đường số 7+ | Gắn kết yêu thương">
+      <img src="xom-logo.png" alt="Logo Xóm Him Lam - Đường số 7+" width="720" height="197">
     </a>
     <nav class="nav-links">
       <a href="#about">Giới thiệu</a>
