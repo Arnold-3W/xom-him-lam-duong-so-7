@@ -182,6 +182,7 @@
   .invite-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
   .invite-card{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);line-height:0;border:6px solid #fff;rotate:-1.5deg;transition:.4s}
   .invite-card:hover{rotate:0deg;transform:translateY(-4px)}
+  img.zoomable{cursor:zoom-in}
   .invite-card img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
   .lightbox.single .lb-nav,.lightbox.single .lb-counter{display:none}
   .invite-text h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.18;margin-bottom:18px}
@@ -414,7 +415,7 @@
 <section class="about" id="about">
   <div class="wrap about-grid">
     <div class="about-media reveal">
-      <div class="main-img"><img src="z7910729057133_8a61e685b7a2489f95bd7a2dc79ffb8c.jpg" alt="Bữa cơm sum vầy của bà con trong xóm" /></div>
+      <div class="main-img"><img src="z7910729057133_8a61e685b7a2489f95bd7a2dc79ffb8c.jpg" alt="Bữa cơm sum vầy của bà con trong xóm" class="zoomable" role="button" tabindex="0" title="Bấm để phóng to" /></div>
       <div class="float-card">
         <span class="ic">🤝</span>
         <div><div class="t">Một xóm — một nhà</div><div class="s">Tối lửa tắt đèn có nhau</div></div>
@@ -454,7 +455,7 @@
 <section class="invite" id="event">
   <div class="wrap invite-grid">
     <div class="invite-card reveal">
-      <img id="inviteImg" src="xom-thiep-moi-noel-tet-2027.jpg" alt="Thiệp mời Họp mặt xóm Him Lam Đường số 7+ mừng Noel và Tết Dương lịch 2027 tại Công viên Đường số 7" role="button" tabindex="0" title="Bấm để phóng to" />
+      <img id="inviteImg" class="zoomable" src="xom-thiep-moi-noel-tet-2027.jpg" alt="Thiệp mời Họp mặt xóm Him Lam Đường số 7+ mừng Noel và Tết Dương lịch 2027 tại Công viên Đường số 7" role="button" tabindex="0" title="Bấm để phóng to" />
     </div>
     <div class="invite-text reveal">
       <span class="eyebrow">Sự kiện vừa diễn ra</span>
@@ -695,11 +696,10 @@
   function openLb(imgEl,single){if(single){visible=[imgEl]}else{refreshVisible()}lb.classList.toggle('single',!!single);const i=visible.indexOf(imgEl);show(i<0?0:i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
   function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow=''}
   galItems.forEach(it=>it.addEventListener('click',()=>openLb(it.querySelector('img'))));
-  const inviteImg=document.getElementById('inviteImg');
-  if(inviteImg){
-    inviteImg.addEventListener('click',()=>openLb(inviteImg,true));
-    inviteImg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(inviteImg,true)}});
-  }
+  document.querySelectorAll('img.zoomable').forEach(z=>{
+    z.addEventListener('click',()=>openLb(z,true));
+    z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(z,true)}});
+  });
   document.getElementById('lbClose').addEventListener('click',closeLb);
   document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();show(idx-1)});
   document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();show(idx+1)});
